@@ -43,8 +43,8 @@ This control plane is responsible for:
 * Validating Cargo pipelines
 * Planning Task execution
 * Planning Queue topology
-* Task execution and lifecycle
-* Queue execution and lifecycle
+* Task execution and life-cycle
+* Queue execution and life-cycle
 * Metrics collection
 
 ## Extract phase
@@ -87,15 +87,18 @@ A Cargo workflow is rather simple.
 On shutdown, Cargo will ensure Task nodes are stopped and flushed to the persistent Queue nodes and stored cursors updated.
 
 ## Configuration
-Cargo's main configuration file is `cargo.yaml` which can be used to override any configuration in the application defaults. These configuration options can be overridden from the environment.
+Cargo's main configuration file is `cargo.yaml` which can be used to override any configuration in the application defaults. These configuration options can be overridden from the environment. This configuration controls the behavior of the Cargo application, including the configuration of available Queue providers and Task execution engines.
 
 ### Environment Variables
-* CARGO_HOME - ${HOME}/.cargo
-* CARGO_CONFIG_FILE - ${CARGO_HOME}/cargo.yaml
-* CARGO_PLUGIN_DIR - ${CARGO_HOME}/plugins
+* `CARGO_HOME` - `${HOME}/.cargo`
+* `CARGO_CONFIG_FILE` - `${CARGO_HOME}/cargo.yaml`
+* `CARGO_PLUGIN_DIR` - `${CARGO_HOME}/plugins`
 
 ## Plugins
 Describe plugins and plugin interface here, including default shipped plugins.
+
+## Queue Providers
+Describe different queue providers.
 
 ## Task Execution
 Describe different task execution engines.
