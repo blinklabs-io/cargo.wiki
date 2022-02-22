@@ -65,9 +65,9 @@ Data loading writes data to the target. This can be as simple as an output to th
 Examples of data load use cases include writing to PostgreSQL in cardano-db-sync schema, publishing events to Kafka topics, sending a Tweet, or triggering a Lambda function with a given payload.
 
 ## Queues
-Cargo Queue nodes are the edges in a DAG. They are the transport medium between the Task nodes.
+Cargo Queue nodes are the edges in a DAG. They are the transport medium between the Task nodes. The Queue nodes in Cargo are managed by the control plane, making them transparent to the end user, and they should not be directly accessed.
 
-# How it works
+# How it works together
 Cargo is designed to be usable as a single binary (and plugins) from the command line, yet be horizontally scalable.
 
 Simple terminal output example
