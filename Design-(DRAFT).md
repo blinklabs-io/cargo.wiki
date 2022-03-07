@@ -97,28 +97,80 @@ Cargo's main configuration file is `cargo.yaml` which can be used to override an
 
 ## Plugins
 
-The [Hashicorp `go-plugin` library](https://github.com/hashicorp/go-plugin) will be used to facilitate communication between the main process and each plugin instance. Plugins can either be compiled-in to the main binary or provided as separate binaries.
+The [Hashicorp `go-plugin` library](https://github.com/hashicorp/go-plugin) will be used to facilitate bidirectional communication between the control plane process and each plugin instance using gRPC. Plugins can either be compiled-in to the main binary or provided as separate binaries. A compiled-in plugin will execute within the control plane process as a separate Goroutine but still communicate via RPC.
 
-The plugin API interface is TBD. This interface will probably differ based on the plugin type.
+Each plugin type will have its own well-defined interface. Because this interface uses gRPC, this will allow plugins to be implemented in languages other than Go.
 
-The list of shipped plugins is TBD.
+### Queue Providers
 
-## Queue Providers
+Queue provider plugins provide an interface for a queue/messagebus system for communication between tasks.
 
-Cargo will rely on a queue/messagebus system for communication between tasks. The only real requirement is that the queue provider allows dynamic creation of queues. The queue providers will be provided by plugins.
+The RPC interface will require functions for:
 
-The initial list of queue providers includes:
+* creating/deleting a queue
+* get/put of messages on a queue
+* utility function to build queue name based on input (take list of components and join with separator character)
+
+The initial list of queue providers will include:
 
 * in-memory
 * RabbitMQ/AMQP
 * Kafka
 
-## Task Execution
+### Task Execution
 
-Cargo will support multiple methods for executing a task. The various task execution methods will be provided by plugins.
+Task execution plugins provide support for multiple methods for executing a task.
 
-The initial list of task execution providers includes:
+The RPC interface will require functions for:
+
+* running an arbitrary command
+* copying a file (such as for remote plugin execution)
+
+The initial list of task execution providers will include:
 
 * local (execute directly)
 * k8s (run process in a Kubernetes pod)
 * SSH (run process on a remote host via SSH)
+
+### Data Source
+
+Data source plugins provide input data for a pipeline.
+
+The RPC interface will require functions for:
+
+* submitting input data (plugin to control plane)
+* starting/stopping (control plane to plugin)
+
+The initial list of data source plugins will include:
+
+* Cardano blockchain
+* webhook
+* execute external command
+* fetch URL
+
+### Transform
+
+Transform plugins provide composable filter/transform actions for data flowing through a pipeline.
+
+The RPC interface will require functions for:
+
+* performing transform (control plane to plugin)
+* get/set on shared metadata cache (plugin to control plane)
+
+The initial list of transform plugins will include:
+
+* Cardano block/transaction data
+
+### Output sink
+
+Output sink plugins allow you to output data from the pipeline.
+
+The RPC interface will require functions for:
+
+* outputting data
+
+The initial list of output sink plugins will include:
+
+* Database (initially using the `cardano-db-sync` schema)
+* Kafka
+* RabbitMQ/AMQP
