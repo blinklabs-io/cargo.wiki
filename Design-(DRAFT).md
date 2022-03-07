@@ -71,6 +71,7 @@ Cargo Queue nodes are the edges in a DAG. They are the transport medium between 
 Cargo is designed to be usable as a single binary (and plugins) from the command line, yet be horizontally scalable.
 
 Simple terminal output example
+
 ```
 ./cargo --pipelines=terminal.yaml
 ```
@@ -95,10 +96,29 @@ Cargo's main configuration file is `cargo.yaml` which can be used to override an
 * `CARGO_PLUGIN_DIR` - `${CARGO_HOME}/plugins`
 
 ## Plugins
-Describe plugins and plugin interface here, including default shipped plugins.
+
+The [Hashicorp `go-plugin` library](https://github.com/hashicorp/go-plugin) will be used to facilitate communication between the main process and each plugin instance. Plugins can either be compiled-in to the main binary or provided as separate binaries.
+
+The plugin API interface is TBD. This interface will probably differ based on the plugin type.
+
+The list of shipped plugins is TBD.
 
 ## Queue Providers
-Describe different queue providers.
+
+Cargo will rely on a queue/messagebus system for communication between tasks. The only real requirement is that the queue provider allows dynamic creation of queues. The queue providers will be provided by plugins.
+
+The initial list of queue providers includes:
+
+* in-memory
+* RabbitMQ/AMQP
+* Kafka
 
 ## Task Execution
-Describe different task execution engines.
+
+Cargo will support multiple methods for executing a task. The various task execution methods will be provided by plugins.
+
+The initial list of task execution providers includes:
+
+* local (execute directly)
+* k8s (run process in a Kubernetes pod)
+* SSH (run process on a remote host via SSH)
