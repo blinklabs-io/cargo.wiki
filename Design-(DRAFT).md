@@ -174,3 +174,6 @@ The initial list of output sink plugins will include:
 * Database (initially using the `cardano-db-sync` schema)
 * Kafka
 * RabbitMQ/AMQP
+
+# Document versioning
+DRAFT: @wolf31o2 @agaffney
